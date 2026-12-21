@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CineSense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Cine<span>Sense</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="index.html#analyzer">Analyzer</a>
+        </nav>
+
+        <a href="login.html" class="nav-btn">Logout</a>
+    </header>
+
+    <main class="dashboard">
+
+        <div class="dashboard-heading">
+            <div>
+                <p class="tagline">YOUR ACTIVITY</p>
+                <h1>Welcome to <span>CineSense</span></h1>
+                <p>Track your movie review sentiment analysis.</p>
+            </div>
+        </div>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Reviews</p>
+                <h2 id="totalReviews">0</h2>
+                <span>Reviews analyzed</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Positive Reviews</p>
+                <h2 id="positiveReviews">0</h2>
+                <span class="positive-text">Positive sentiment</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Negative Reviews</p>
+                <h2 id="negativeReviews">0</h2>
+                <span class="negative-text">Negative sentiment</span>
+            </div>
+
+        </section>
+
+        <section class="dashboard-content">
+
+            <div class="dashboard-panel">
+                <h2>Sentiment Overview</h2>
+                <p>Distribution of movie review sentiments.</p>
+
+                <div class="chart-placeholder">
+                    <div class="chart-circle">
+                        <span>0%</span>
+                    </div>
+                    <div class="chart-legend">
+                        <p>🟢 Positive</p>
+                        <p>🔴 Negative</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-panel">
+                <h2>Recent Reviews</h2>
+                <p>Your latest analyzed movie reviews.</p>
+
+                <div id="recentReviews" class="recent-reviews">
+                    <p class="empty-message">
+                        No reviews analyzed yet.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="dashboard-action">
+            <a href="index.html#analyzer" class="primary-btn">
+                Analyze New Review →
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CineSense | AI-Powered Movie Sentiment Analyzer</p>
+    </footer>
+
+</body>
+</html>

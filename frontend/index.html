@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSense | Movie Sentiment Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Cine<span>Sense</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#about">About</a>
+        </nav>
+        <button class="nav-btn">Explore</button>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">AI-POWERED MOVIE INSIGHTS</p>
+            <h1>Every Review Has<br>A <span>Story.</span></h1>
+            <p class="description">
+                Discover the emotions behind movie reviews.
+                Let artificial intelligence understand what audiences really feel.
+            </p>
+            <a href="#analyzer" class="primary-btn">Analyze a Review →</a>
+        </div>
+    </section>
+
+    <section class="analyzer" id="analyzer">
+        <div class="section-heading">
+            <p class="tagline">SENTIMENT ANALYSIS</p>
+            <h2>What's Your <span>Review?</span></h2>
+            <p>Enter a movie review and let AI analyze its sentiment.</p>
+        </div>
+
+        <div class="review-box">
+            <textarea id="reviewInput"
+                placeholder="Write your movie review here..."></textarea>
+
+            <div class="review-footer">
+                <span id="charCount">0 characters</span>
+                <button onclick="analyzeReview()">Analyze Sentiment →</button>
+            </div>
+
+            <div id="result" class="result">
+                Your sentiment result will appear here.
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <p class="tagline">ABOUT CINESENSE</p>
+        <h2>Understanding Movies Through <span>Emotion.</span></h2>
+        <p>
+            CineSense uses Natural Language Processing and Machine Learning
+            to understand audience opinions and classify movie reviews.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 CineSense | AI-Powered Movie Sentiment Analyzer</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
