@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details | CineSense</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .details-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .movie-header {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .movie-poster {
+            width: 260px;
+            max-width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #eee;
+        }
+
+        .movie-description {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .movie-description h1 {
+            margin-top: 0;
+            font-size: 32px;
+        }
+
+        .details-section {
+            margin: 35px 0;
+            padding: 22px;
+            border-radius: 12px;
+            background: #1e293b;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .details-section h2 {
+            margin-top: 0;
+        }
+
+        .rating-card {
+            padding: 14px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .rating-card a,
+        .media-link {
+            color: #6c4cff;
+            text-decoration: none;
+        }
+
+        .rating-card a:hover,
+        .media-link:hover {
+            text-decoration: underline;
+        }
+
+        .media-link {
+            display: inline-block;
+            margin: 8px 12px 8px 0;
+        }
+
+        #pageMessage {
+            text-align: center;
+            margin: 30px;
+        }
+
+        .notice {
+            font-size: 13px;
+            color: #666;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 600px) {
+            .movie-header {
+                flex-direction: column;
+            }
+
+            .movie-poster {
+                width: 100%;
+                height: auto;
+                max-height: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="details-container">
+
+        <p id="pageMessage">Loading movie details...</p>
+
+        <section class="movie-header" id="movieHeader" hidden>
+            <img id="moviePoster" class="movie-poster" alt="Movie poster">
+
+            <div class="movie-description">
+                <h1 id="movieTitle"></h1>
+                <p id="movieMeta"></p>
+                <p id="movieSynopsis"></p>
+                <p id="movieDirector"></p>
+            </div>
+        </section>
+
+        <section class="details-section" id="castSection" hidden>
+            <h2>Cast & Crew</h2>
+            <div id="castList"></div>
+        </section>
+
+        <section class="details-section" id="ratingsSection" hidden>
+            <h2>External Critic Ratings</h2>
+            <div id="consensus"></div>
+            <div id="ratingsList"></div>
+            <p class="notice">
+                Ratings are published research snapshots, not live scores.
+                They do not represent a complete collection of audience reviews.
+            </p>
+        </section>
+
+        <section class="details-section" id="editorialSection" hidden>
+            <h2>Editorial Review</h2>
+            <div id="editorialContent"></div>
+        </section>
+
+        <section class="details-section" id="mediaSection" hidden>
+            <h2>Watch, Trailer & Music</h2>
+            <div id="mediaLinks"></div>
+            <p class="notice">
+                Streaming availability may vary by region and subscription.
+            </p>
+        </section>
+
+<!-- Community Sentiment Analysis -->
+<section class="details-section" id="sentimentSection">
+    <h2>Community Sentiment Analysis</h2>
+
+    <p>AI-powered analysis of viewer reviews using CineSense ML.</p>
+
+    <div class="sentiment-summary">
+        <h3>Total Analyzed Reviews: <span id="analyzedCount">0</span></h3>
+
+        <div class="sentiment-stats">
+            <div>
+                <h3>Positive</h3>
+                <p>
+                    <span id="positiveCount">0</span>
+                    (<span id="positivePercentage">0</span>%)
+                </p>
+            </div>
+
+            <div>
+                <h3>Negative</h3>
+                <p>
+                    <span id="negativeCount">0</span>
+                    (<span id="negativePercentage">0</span>%)
+                </p>
+            </div>
+        </div>
+
+        <div class="sentiment-bar">
+            <div id="positiveBar"></div>
+            <div id="negativeBar"></div>
+        </div>
+
+        <p id="sentimentMessage"></p>
+    </div>
+</section>
+
+<section class="details-section" id="communityReviewsSection">
+    <h2>Community Reviews</h2>
+
+    <div id="communityRating">
+        <h3>Average Rating: <span id="averageRating">0</span>/5</h3>
+        <p><span id="totalReviews">0</span> reviews</p>
+    </div>
+
+    <div id="reviewForm">
+        <h3>Share Your Review</h3>
+
+        <label for="reviewRating">Your Rating</label>
+        <select id="reviewRating">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Poor</option>
+        </select>
+
+        <label for="reviewText">Your Review</label>
+        <textarea
+            id="reviewText"
+            rows="4"
+            maxlength="2000"
+            placeholder="Write your experience watching this movie..."
+        ></textarea>
+
+        <button type="button" id="submitReviewButton">
+            Submit Review
+        </button>
+
+        <p id="reviewMessage"></p>
+    </div>
+
+    <div id="communityReviewList">
+        <h3>What Viewers Say</h3>
+        <div id="reviewsContainer"></div>
+    </div>
+</section>
+
+
+    </main>
+
+    <script src="movie-details.js"></script>
+
+</body>
+</html>

@@ -461,3 +461,822 @@ footer {
     }
 }
 
+/* Frontend + backend integration */
+
+.nav-btn,
+.primary-btn,
+.review-footer button,
+.auth-btn {
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-btn:hover,
+.primary-btn:hover,
+.review-footer button:hover {
+    background: #e83e5e;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(255, 77, 109, 0.3);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+body.auth-pending {
+    visibility: hidden;
+}
+
+.form-message {
+    margin-top: 15px;
+    min-height: 20px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.form-message.error { color: #ff657d; }
+.form-message.success { color: #4ade80; }
+.form-message.info { color: #ffffff; }
+
+.user-chip {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 14px;
+    background: #1b1b23;
+    border: 1px solid #30303a;
+    border-radius: 99px;
+    color: #aaaab3;
+    font-size: 13px;
+}
+
+.user-chip strong {
+    color: #ffffff;
+}
+
+.analyzer-panel {
+    min-height: auto;
+    margin-bottom: 30px;
+}
+
+.analyzer-panel textarea {
+    margin-top: 20px;
+}
+
+/* Prediction result */
+
+.result-message.error { color: #ff657d; }
+.result-message.loading { color: #ffffff; }
+
+.sentiment-card {
+    --accent: #4ade80;
+    padding-left: 18px;
+    border-left: 4px solid var(--accent);
+    animation: fade-up 0.35s ease;
+}
+
+.sentiment-card.negative {
+    --accent: #ff657d;
+}
+
+.sentiment-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.sentiment-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 30px;
+    background: rgba(74, 222, 128, 0.15);
+}
+
+.sentiment-card.negative .sentiment-icon {
+    background: rgba(255, 101, 125, 0.15);
+}
+
+.sentiment-titles {
+    flex: 1;
+    min-width: 120px;
+}
+
+.sentiment-label {
+    color: var(--accent);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.sentiment-sub {
+    margin-top: 4px;
+    color: #9999a3;
+    font-size: 13px;
+}
+
+.confidence {
+    text-align: right;
+}
+
+.confidence-value {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.prob-list {
+    margin-top: 22px;
+}
+
+.prob-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 56px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    color: #ccccd2;
+    font-size: 13px;
+}
+
+.prob-track {
+    height: 10px;
+    overflow: hidden;
+    background: #2a2a33;
+    border-radius: 99px;
+}
+
+.prob-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.7s ease;
+}
+
+.prob-fill.positive { background: #4ade80; }
+.prob-fill.negative { background: #ff657d; }
+
+.prob-value {
+    text-align: right;
+}
+
+.sentiment-note {
+    margin-top: 18px;
+    padding: 10px 12px;
+    color: #201808;
+    background: rgba(235, 232, 239, 0.08);
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Dashboard stats and recent reviews */
+
+.chart-circle.has-data {
+    position: relative;
+    border: none;
+    background: conic-gradient(#4ade80 0 var(--positive-share), #ff657d var(--positive-share) 100%);
+}
+
+.chart-circle.has-data::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border-radius: 50%;
+    background: #1b1b23;
+}
+
+.chart-circle.has-data span {
+    position: relative;
+}
+
+.dashboard-panel {
+    min-width: 0;
+}
+
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #2a2a33;
+    animation: fade-up 0.35s ease;
+}
+
+.recent-text {
+    min-width: 0;
+    overflow: hidden;
+    color: #ccccd2;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pill {
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pill.positive { color: #4ade80; background: rgba(74, 222, 128, 0.12); }
+.pill.negative { color: #ff657d; background: rgba(255, 101, 125, 0.12); }
+
+@media (max-width: 650px) {
+    .auth-card { padding: 32px 22px; }
+    .sentiment-label { font-size: 22px; }
+    .confidence { text-align: left; width: 100%; }
+    .prob-row { grid-template-columns: 62px 1fr 52px; }
+    .dashboard { padding: 40px 5%; }
+    .analyzer { padding: 70px 5%; }
+}
+
+/* ===================================
+   COMMUNITY SENTIMENT ANALYSIS
+=================================== */
+
+#sentimentSection {
+    margin-top: 30px;
+}
+
+
+/* ===================================
+   COMMUNITY SENTIMENT ANALYSIS
+=================================== */
+
+#sentimentSection {
+    margin-top: 30px;
+    color: #01050d;
+}
+
+#sentimentSection h2,
+#sentimentSection h3,
+#sentimentSection p {
+    color: #030b17;
+}
+
+.sentiment-summary {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.sentiment-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.sentiment-stats h3 {
+    margin-bottom: 8px;
+}
+
+#positiveCount,
+#positivePercentage {
+    color: #15803d;
+    font-weight: 700;
+}
+
+#negativeCount,
+#negativePercentage {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+.sentiment-bar {
+    display: flex;
+    width: 100%;
+    height: 16px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+#positiveBar {
+    background: #16a34a;
+    transition: width 0.5s ease;
+}
+
+#negativeBar {
+    background: #dc2626;
+    transition: width 0.5s ease;
+}
+
+#sentimentMessage {
+    color: #475569;
+    font-size: 14px;
+}
+
+/* ===================================
+   EDITORIAL REVIEW - TEXT VISIBILITY
+=================================== */
+
+#editorialSection {
+    background: #ffffff;
+    color: #1e293b;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+#editorialSection h2,
+#editorialSection h3,
+#editorialSection p,
+#editorialSection span,
+#editorialContent {
+    color: #1e293b !important;
+    line-height: 1.7;
+}
+
+#editorialSection a {
+    color: #2563eb !important;
+    text-decoration: underline;
+}
+
+/* =========================================
+   CINÉSENSE - MOVIE DETAILS READABILITY FIX
+========================================= */
+
+.details-container {
+    color: #f1f5f9;
+}
+
+.details-container h1,
+.details-container h2,
+.details-container h3 {
+    color: #ffffff !important;
+}
+
+.details-container p,
+.details-container span,
+.details-container small,
+.details-container li {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+/* Movie information */
+.movie-description p {
+    color: #d1d5db;
+}
+
+/* All movie detail sections */
+.details-section {
+    background: #1e293b;
+    color: #f1f5f9;
+    padding: 24px;
+    margin: 25px 0;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+/* Cast, critic ratings and community review cards */
+.rating-card {
+    background: #273449;
+    color: #f1f5f9;
+    padding: 18px;
+    margin: 14px 0;
+    border: 1px solid #475569;
+    border-radius: 10px;
+}
+
+.rating-card h3 {
+    color: #ffffff !important;
+}
+
+.rating-card p,
+.rating-card small {
+    color: #dbeafe !important;
+}
+
+/* Editorial review */
+#editorialSection,
+.sentiment-summary {
+    background: #273449;
+    color: #f1f5f9;
+    border: 1px solid #475569;
+}
+
+#editorialSection h2,
+#editorialSection h3,
+#editorialContent,
+#editorialContent p {
+    color: #f8fafc !important;
+}
+
+/* Sentiment analysis */
+#sentimentSection p,
+#sentimentSection h3 {
+    color: #f1f5f9 !important;
+}
+
+/* Community reviews */
+#communityReviewsSection p,
+#communityReviewsSection h3 {
+    color: #f1f5f9 !important;
+}
+
+/* Review form */
+#reviewForm label {
+    color: #f1f5f9;
+}
+
+#reviewForm textarea,
+#reviewForm select {
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid #64748b;
+}
+
+#reviewForm textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Links */
+.details-container a {
+    color: #93c5fd !important;
+}
+
+.details-container a:hover {
+    color: #bfdbfe !important;
+}
+
+/* Notices */
+.details-container .notice {
+    color: #cbd5e1;
+}
+/* Improve movie details text readability */
+#castList,
+#castList p,
+#castList span,
+#ratingsList,
+#ratingsList p,
+#editorialContent,
+#editorialContent p,
+#mediaLinks,
+#mediaLinks a {
+    color: #f1f5f9 !important;
+}
+
+#castList h3,
+#ratingsList h3 {
+    color: #ffffff !important;
+}
+
+
+/* ==========================================
+   CINÉSENSE MOVIE EXPLORER - THEME MATCH
+   Existing dark charcoal + pink theme
+========================================== */
+
+#movies {
+    background: #101014;
+    color: #ffffff;
+}
+
+#movies .section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+#movies .section-heading h2 {
+    color: #ffffff;
+}
+
+#movies .section-heading h2 span {
+    color: #ff4d6d;
+}
+
+#movies .review-box {
+    max-width: 1000px;
+    margin: 0 auto 35px;
+    background: #1b1b23;
+    border: 1px solid #30303a;
+    border-radius: 18px;
+    padding: 28px;
+}
+
+#movies .search-box {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+#movies .search-box input {
+    flex: 1;
+    min-width: 0;
+    background: #111117;
+    color: #ffffff;
+    border: 1px solid #44444f;
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+#movies .search-box button,
+#movies button {
+    background: #ff4d6d;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#movies button:hover {
+    background: #e83e5e;
+    transform: translateY(-2px);
+}
+
+#movies input:focus,
+#movies textarea:focus,
+#movies select:focus {
+    outline: none;
+    border-color: #ff4d6d;
+}
+
+#movies #results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+#movies .movie-card {
+    background: #111117;
+    border: 1px solid #30303a;
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#movies .movie-card:hover {
+    border-color: #ff4d6d;
+    transform: translateY(-4px);
+}
+
+#movies .movie-info h3 {
+    color: #ffffff;
+}
+
+#movies .movie-info p {
+    color: #aaaaaf;
+}
+
+#movies .details-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    color: #ffffff;
+}
+
+#movies .movie-header {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 35px;
+    align-items: center;
+    background: #1b1b23;
+    border: 1px solid #30303a;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+#movies .movie-poster {
+    width: 100%;
+    max-width: 230px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+#movies .movie-description h1 {
+    color: #ffffff;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+#movies .movie-description p {
+    color: #ccccd2;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+#movies .details-section {
+    background: #1b1b23;
+    border: 1px solid #30303a;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 22px 0;
+    color: #ffffff;
+}
+
+#movies .details-section h2 {
+    color: #ff4d6d;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+#movies .details-section h3 {
+    color: #ffffff;
+}
+
+#movies .details-section p,
+#movies .details-section span,
+#movies .details-section small,
+#movies .details-section li {
+    color: #ccccd2;
+    line-height: 1.7;
+}
+
+#movies .rating-card {
+    background: #111117;
+    border: 1px solid #353540;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 12px 0;
+    transition: 0.2s ease;
+}
+
+#movies .rating-card:hover {
+    border-color: #ff4d6d;
+}
+
+#movies .rating-card h3 {
+    color: #ff4d6d;
+    margin-bottom: 8px;
+}
+
+#movies .rating-card p,
+#movies .rating-card small {
+    color: #ccccd2;
+}
+
+#movies .details-section a {
+    color: #ff657d;
+    text-decoration: none;
+}
+
+#movies .details-section a:hover {
+    text-decoration: underline;
+}
+
+#movies .notice {
+    color: #9999a3;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+#movies #consensus {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+#movies .sentiment-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#movies .sentiment-stats > div {
+    background: #111117;
+    border: 1px solid #353540;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+#movies #positiveCount,
+#movies #positivePercentage {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+#movies #negativeCount,
+#movies #negativePercentage {
+    color: #ff657d;
+    font-weight: 700;
+}
+
+#movies .sentiment-bar {
+    display: flex;
+    height: 13px;
+    overflow: hidden;
+    background: #30303a;
+    border-radius: 20px;
+    margin: 22px 0;
+}
+
+#movies #positiveBar {
+    background: #4ade80;
+}
+
+#movies #negativeBar {
+    background: #ff657d;
+}
+
+#movies #sentimentMessage {
+    color: #aaaaaf;
+}
+
+#movies #watchedQuestion,
+#movies #reviewForm {
+    background: #111117;
+    border: 1px solid #353540;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+#movies #reviewForm label {
+    display: block;
+    color: #ccccd2;
+    margin: 15px 0 8px;
+}
+
+#movies #reviewForm input,
+#movies #reviewForm textarea,
+#movies #reviewForm select {
+    width: 100%;
+    background: #1b1b23;
+    color: #ffffff;
+    border: 1px solid #44444f;
+    border-radius: 9px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+#movies #reviewsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#movies [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+    #movies .movie-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    #movies .movie-poster {
+        margin: 0 auto;
+    }
+
+    #movies .search-box {
+        flex-direction: column;
+    }
+
+    #movies .search-box input,
+    #movies .search-box button {
+        width: 100%;
+    }
+
+    #movies .sentiment-stats {
+        grid-template-columns: 1fr;
+    }
+
+    #movies .details-section {
+        padding: 18px;
+    }
+}
+
+/* End CineSense Movie Explorer Theme */
+

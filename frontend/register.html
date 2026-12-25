@@ -45,9 +45,7 @@
                     Create Account
                 </button>
 
-                <p id="registerMessage"
-                   style="margin-top: 15px; text-align: center;">
-                </p>
+                <p id="registerMessage" class="form-message" role="alert"></p>
 
             </form>
 
@@ -63,74 +61,8 @@
         </div>
     </div>
 
-    <script>
-        const registerForm = document.getElementById("registerForm");
-        const message = document.getElementById("registerMessage");
-
-        registerForm.addEventListener("submit", async function(event) {
-
-            event.preventDefault();
-
-            const fullName = document.getElementById("registerName").value.trim();
-            const email = document.getElementById("registerEmail").value.trim();
-            const password = document.getElementById("registerPassword").value;
-            const confirmPassword = document.getElementById("confirmPassword").value;
-
-            if (password !== confirmPassword) {
-                message.style.color = "#ff4d6d";
-                message.textContent = "Passwords do not match!";
-                return;
-            }
-
-            if (password.length < 8) {
-                message.style.color = "#ff4d6d";
-                message.textContent = "Password must contain at least 8 characters.";
-                return;
-            }
-
-            message.style.color = "#ffffff";
-            message.textContent = "Creating your account...";
-
-            try {
-                const response = await fetch(
-                    "http://127.0.0.1:5000/api/register",
-                    {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
-                        body: JSON.stringify({
-                            full_name: fullName,
-                            email: email,
-                            password: password
-                        })
-                    }
-                );
-
-                const result = await response.json();
-                if (result.success) {
-    message.style.color = "#4ade80";
-    message.textContent = "Registration successful! Redirecting to login...";
-
-    registerForm.reset();
-
-    setTimeout(function() {
-        window.location.replace("login.html");
-    }, 2000);
-}
-                else {
-                    message.style.color = "#ff4d6d";
-                    message.textContent = result.message;
-                }
-
-            } catch (error) {
-                message.style.color = "#ff4d6d";
-                message.textContent =
-                    "Unable to connect to server. Please try again.";
-            }
-
-        });
-    </script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
 
 </body>
 </html>

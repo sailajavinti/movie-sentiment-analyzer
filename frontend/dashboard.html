@@ -7,7 +7,7 @@
     <title>Dashboard | CineSense</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="auth-pending">
 
     <header class="navbar">
         <div class="logo">Cine<span>Sense</span></div>
@@ -18,7 +18,7 @@
             <a href="index.html#analyzer">Analyzer</a>
         </nav>
 
-        <a href="login.html" class="nav-btn">Logout</a>
+        <a href="login.html" class="nav-btn" id="logoutBtn">Logout</a>
     </header>
 
     <main class="dashboard">
@@ -27,9 +27,27 @@
             <div>
                 <p class="tagline">YOUR ACTIVITY</p>
                 <h1>Welcome to <span>CineSense</span></h1>
+                <p class="user-chip">Signed in as <strong id="userName"></strong></p>
                 <p>Track your movie review sentiment analysis.</p>
             </div>
         </div>
+
+        <section class="dashboard-panel analyzer-panel" id="analyzePanel">
+            <h2>Analyze a Review</h2>
+            <p>Paste a movie review to find out whether it is positive or negative.</p>
+
+            <textarea id="dashboardReview"
+                placeholder="Write your movie review here..."></textarea>
+
+            <div class="review-footer">
+                <span id="dashboardCount">0 characters</span>
+                <button type="button" id="dashboardAnalyze">Analyze Review →</button>
+            </div>
+
+            <div id="dashboardResult" class="result">
+                Your sentiment result will appear here.
+            </div>
+        </section>
 
         <section class="stats-grid">
 
@@ -64,15 +82,15 @@
                         <span>0%</span>
                     </div>
                     <div class="chart-legend">
-                        <p>🟢 Positive</p>
-                        <p>🔴 Negative</p>
+                        <p id="legendPositive">🟢 Positive</p>
+                        <p id="legendNegative">🔴 Negative</p>
                     </div>
                 </div>
             </div>
 
             <div class="dashboard-panel">
                 <h2>Recent Reviews</h2>
-                <p>Your latest analyzed movie reviews.</p>
+                <p>Reviews you analyze during this visit appear here.</p>
 
                 <div id="recentReviews" class="recent-reviews">
                     <p class="empty-message">
@@ -84,7 +102,7 @@
         </section>
 
         <div class="dashboard-action">
-            <a href="index.html#analyzer" class="primary-btn">
+            <a href="#analyzePanel" class="primary-btn">
                 Analyze New Review →
             </a>
         </div>
@@ -95,5 +113,7 @@
         <p>© 2026 CineSense | AI-Powered Movie Sentiment Analyzer</p>
     </footer>
 
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
 </body>
 </html>

@@ -13,10 +13,11 @@
         <div class="logo">Cine<span>Sense</span></div>
         <nav>
             <a href="#home">Home</a>
+            <a href="#movies">Movies</a>
             <a href="#analyzer">Analyzer</a>
             <a href="#about">About</a>
         </nav>
-        <button class="nav-btn">Explore</button>
+        <a href="login.html" class="nav-btn" id="navAuthLink">Login</a>
     </header>
 
     <section class="hero" id="home">
@@ -30,6 +31,146 @@
             <a href="#analyzer" class="primary-btn">Analyze a Review →</a>
         </div>
     </section>
+
+    <section class="analyzer" id="movies">
+        <div class="section-heading">
+            <p class="tagline">MOVIE DISCOVERY</p>
+            <h2>Explore <span>Movies</span></h2>
+            <p>Search movies to discover details, critic ratings and audience opinions.</p>
+        </div>
+
+        <div class="review-box">
+            <div class="search-box">
+                <input type="text" id="movieSearch"
+                    placeholder="Search movie name...">
+
+                
+                    <label for="movieLanguage">Select Movie Language</label>
+<select id="movieLanguage" aria-label="Select Movie Language">
+                    <option value="all">Any Language</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Malayalam">Malayalam</option>
+                    <option value="Kannada">Kannada</option>
+                    <option value="English">English</option>
+                </select>
+
+                <button type="button" id="searchButton">
+                    Search Movies →
+                </button>
+            </div>
+
+            <p id="message"></p>
+            <div id="results"></div>
+        </div>
+
+       
+<div id="movieDetails" class="details-container" hidden>
+
+    <p id="pageMessage">Loading movie details...</p>
+
+    <!-- Movie information -->
+    <section class="movie-header" id="movieHeader" hidden>
+        <img id="moviePoster" class="movie-poster" alt="Movie poster">
+
+        <div class="movie-description">
+            <h1 id="movieTitle"></h1>
+            <p id="movieMeta"></p>
+            <p id="movieSynopsis"></p>
+            <p id="movieDirector"></p>
+        </div>
+    </section>
+
+    <!-- Cast -->
+    <section class="details-section" id="castSection" hidden>
+        <h2>Cast & Crew</h2>
+        <div id="castList"></div>
+    </section>
+
+    <!-- External ratings -->
+    <section class="details-section" id="ratingsSection" hidden>
+        <h2>External Critic Ratings</h2>
+        <div id="consensus"></div>
+        <div id="ratingsList"></div>
+        <p class="notice">Published research snapshots, not live scores.</p>
+    </section>
+
+    <!-- Editorial insights -->
+    <section class="details-section" id="editorialSection" hidden>
+        <h2>Editorial Insights</h2>
+        <div id="editorialContent"></div>
+    </section>
+
+    <!-- Watch links -->
+    <section class="details-section" id="mediaSection" hidden>
+        <h2>Watch & Explore</h2>
+        <div id="mediaLinks"></div>
+    </section>
+
+    <!-- Community reviews -->
+    <section class="details-section">
+        <h2>Community Reviews</h2>
+        <p>Average Rating: <span id="averageRating">0</span></p>
+        <p>Total Reviews: <span id="totalReviews">0</span></p>
+        <div id="reviewsContainer"></div>
+    </section>
+
+    <!-- ML sentiment analysis -->
+    <section class="details-section">
+        <h2>Community Sentiment Analysis</h2>
+        <p id="sentimentMessage"></p>
+
+        <p>Reviews analyzed: <span id="analyzedCount">0</span></p>
+        <p>Positive: <span id="positiveCount">0</span></p>
+        <p>Negative: <span id="negativeCount">0</span></p>
+
+        <p>Positive percentage: <span id="positivePercentage">0</span>%</p>
+        <div class="sentiment-bar">
+            <div id="positiveBar"></div>
+        </div>
+
+        <p>Negative percentage: <span id="negativePercentage">0</span>%</p>
+        <div class="sentiment-bar">
+            <div id="negativeBar"></div>
+        </div>
+    </section>
+
+    <!-- Review submission -->
+    <section class="details-section">
+        <div id="watchedQuestion">
+            <h2>Have you watched this movie?</h2>
+            <button type="button" id="watchedYes">Yes, I watched it</button>
+            <button type="button" id="watchedNo">Not yet</button>
+        </div>
+
+        <p id="watchedMessage"></p>
+
+        <div id="reviewForm" hidden>
+            <h2>Share Your Review</h2>
+
+            <label for="reviewRating">Your Rating</label>
+            <select id="reviewRating">
+                <option value="5">★★★★★ - Excellent</option>
+                <option value="4">★★★★ - Very Good</option>
+                <option value="3">★★★ - Good</option>
+                <option value="2">★★ - Average</option>
+                <option value="1">★ - Poor</option>
+            </select>
+
+            <textarea id="reviewText"
+                placeholder="Write your movie review..."></textarea>
+
+            <button type="button" id="submitReviewButton">
+                Submit Review
+            </button>
+
+            <p id="reviewMessage"></p>
+        </div>
+    </section>
+
+</div>
+</section>
 
     <section class="analyzer" id="analyzer">
         <div class="section-heading">
@@ -66,6 +207,10 @@
         <p>© 2026 CineSense | AI-Powered Movie Sentiment Analyzer</p>
     </footer>
 
+    <script src="api.js"></script>
     <script src="script.js"></script>
+    <script src="movies.js"></script>
+    <script src="movie-explorer.js"></script>
+
 </body>
 </html>

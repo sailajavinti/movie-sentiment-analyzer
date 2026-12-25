@@ -1,20 +1,26 @@
+/* Landing page: public analyzer and the login/dashboard link. */
+(function () {
+    "use strict";
 
-const reviewInput = document.getElementById("reviewInput");
-const charCount = document.getElementById("charCount");
+    const reviewInput = document.getElementById("reviewInput");
+    if (!reviewInput) return;
 
-reviewInput.addEventListener("input", function () {
-    charCount.textContent = `${reviewInput.value.length} characters`;
-});
+    const analyzer = window.CineSense.setupAnalyzer({
+        input: reviewInput,
+        button: document.querySelector(".review-footer button"),
+        counter: document.getElementById("charCount"),
+        result: document.getElementById("result"),
+    });
 
-function analyzeReview() {
-    const review = reviewInput.value.trim();
+    // Kept as a global function for the existing onclick in index.html.
+    window.analyzeReview = analyzer.analyze;
 
-    if (!review) {
-        document.getElementById("result").textContent =
-            "Please enter a movie review first.";
-        return;
-    }
-
-    document.getElementById("result").textContent =
-        "Review received! ML sentiment prediction will be connected soon.";
-}
+    // Show "Dashboard" instead of "Login" for people who are signed in.
+    const authLink = document.getElementById("navAuthLink");
+    window.CineSense.getCurrentUser().then((response) => {
+        if (response.ok && authLink) {
+            authLink.textContent = "Dashboard";
+            authLink.href = "dashboard.html";
+        }
+    });
+})();
