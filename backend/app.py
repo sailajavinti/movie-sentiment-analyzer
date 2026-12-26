@@ -9,7 +9,7 @@ from flask import (Flask, abort, jsonify, redirect, request,
                    send_from_directory, session)
 from werkzeug.exceptions import HTTPException
 
-from backend.database import create_tables, get_connection
+from backend.database import create_tables, database_url, get_connection
 from backend.auth import register_user, login_user
 from backend.movie_api import (
     search_movies,
@@ -86,7 +86,10 @@ app.config.update(
     MAX_CONTENT_LENGTH=256 * 1024,  # reject very large request bodies
 )
 
-create_tables()
+# Local SQLite sets itself up. PostgreSQL tables already exist, and waiting on
+# the database here would stop the server from answering health checks.
+if not database_url():
+    create_tables()
 
 
 def origin_is_allowed(origin):
