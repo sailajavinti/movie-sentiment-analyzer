@@ -21,3 +21,6 @@ threadpoolctl==3.8.0
 tqdm==4.70.2
 tzdata==2026.6
 Werkzeug==3.1.9
+gunicorn==27.0.1
+
+psycopg[binary]==3.2.9

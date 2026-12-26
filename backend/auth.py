@@ -1,6 +1,6 @@
 
 from werkzeug.security import generate_password_hash, check_password_hash
-from backend.database import get_connection
+from backend.database import INTEGRITY_ERRORS, get_connection
 
 
 def register_user(full_name, email, password):
@@ -18,10 +18,11 @@ def register_user(full_name, email, password):
         connection.commit()
         return {"success": True, "message": "Registration successful!"}
 
-    except Exception as error:
-        if "UNIQUE constraint failed" in str(error):
-            return {"success": False, "message": "Email already registered."}
+    except INTEGRITY_ERRORS:
+        # The only rule an already validated sign-up can break is a used email.
+        return {"success": False, "message": "Email already registered."}
 
+    except Exception:
         return {"success": False, "message": "Registration failed."}
 
     finally:

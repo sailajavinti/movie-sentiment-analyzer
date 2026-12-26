@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: cinesense
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python -c "import sys, nltk; nltk.download('stopwords', download_dir=sys.prefix + '/nltk_data', raise_on_error=True)"
+    startCommand: gunicorn backend.app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /api/status
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"

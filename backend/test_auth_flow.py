@@ -3,6 +3,7 @@
 Run from the project root:  python -m unittest backend.test_auth_flow -v
 """
 
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,7 +25,18 @@ class AuthFlowTestCase(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.addCleanup(self.folder.cleanup)
+        # Tests never use DATABASE_URL (which may be the live database).
+        # TEST_DATABASE_URL runs them on a disposable PostgreSQL instead.
+        url = os.environ.get("TEST_DATABASE_URL", "")
+        env = mock.patch.dict(os.environ, {"DATABASE_URL": url})
+        env.start()
+        self.addCleanup(env.stop)
         database.create_tables()
+        if url:
+            connection = database.get_connection()
+            connection.execute("TRUNCATE reviews, users RESTART IDENTITY")
+            connection.commit()
+            connection.close()
         self.client = app.test_client()
 
     def register(self, **changes):

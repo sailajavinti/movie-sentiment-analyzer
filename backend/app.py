@@ -389,6 +389,7 @@ def submit_review():
             INSERT INTO reviews
             (user_id, movie_id, movie_title, rating, review_text)
             VALUES (?, ?, ?, ?, ?)
+            RETURNING id
         """, (
             session["user_id"],
             movie_id,
@@ -397,8 +398,8 @@ def submit_review():
             review_text
         ))
 
+        review_id = cursor.fetchone()["id"]
         connection.commit()
-        review_id = cursor.lastrowid
 
         return jsonify({
             "success": True,
