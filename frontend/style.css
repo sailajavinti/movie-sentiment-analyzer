@@ -1065,23 +1065,14 @@ body.auth-pending {
 
 #movies .movie-header {
     display: grid;
-    grid-template-columns: 230px 1fr;
-    gap: 35px;
+    grid-template-columns: 1fr;
+    gap: 20px;
     align-items: center;
     background: #1b1b23;
     border: 1px solid #30303a;
     border-radius: 18px;
     padding: 28px;
     margin-bottom: 25px;
-}
-
-#movies .movie-poster {
-    width: 100%;
-    max-width: 230px;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
 }
 
 #movies .movie-description h1 {
@@ -1254,10 +1245,6 @@ body.auth-pending {
     #movies .movie-header {
         grid-template-columns: 1fr;
         text-align: center;
-    }
-
-    #movies .movie-poster {
-        margin: 0 auto;
     }
 
     #movies .search-box {

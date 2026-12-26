@@ -63,40 +63,6 @@
                 card.tabIndex = 0;
                 card.setAttribute("role", "button");
 
-                const poster = document.createElement("img");
-poster.alt = `${movie.title} poster`;
-poster.loading = "lazy";
-
-poster.onerror = () => {
-    poster.onerror = null;
-    poster.style.display = "none";
-};
-
-async function loadPoster() {
-    try {
-        let posterUrl = movie.poster;
-
-        if (!posterUrl) {
-            const response = await fetch(
-                `/api/movies/${encodeURIComponent(movie.id)}`
-            );
-
-            const result = await response.json();
-            posterUrl = result.data?.film?.poster;
-        }
-
-        if (posterUrl) {
-            poster.src = posterUrl;
-        } else {
-            poster.style.display = "none";
-        }
-    } catch (error) {
-        poster.style.display = "none";
-    }
-}
-
-loadPoster();
-
                 const info = document.createElement("div");
                 info.className = "movie-info";
 
@@ -111,7 +77,7 @@ loadPoster();
                     movie.directors?.join(", ") || "Director unavailable";
 
                 info.append(title, year, director);
-                card.append(poster, info);
+                card.append(info);
 
                 const selectMovie = () => {
                     if (window.loadInlineMovie) {
@@ -144,10 +110,10 @@ loadPoster();
         if (event.key === "Enter") searchMovies();
     });
 
-    languageSelect.addEventListener("change", () => {
-        if (searchInput.value.trim()) {
-            searchMovies();
-        }
-    });
+    searchButton.addEventListener("click", searchMovies);
+
+searchInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") searchMovies();
+});
 
 })();

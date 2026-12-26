@@ -22,16 +22,12 @@
 
     function resetDetails() {
         [
-            "movieHeader", "castSection", "ratingsSection",
-            "editorialSection", "mediaSection"
+            "movieHeader", "castSection"
         ].forEach(id => $(id).hidden = true);
 
         [
-            "castList", "ratingsList", "consensus",
-            "editorialContent", "mediaLinks", "reviewsContainer"
+            "castList", "reviewsContainer"
         ].forEach(id => $(id).replaceChildren());
-
-        $("moviePoster").hidden = false;
         $("positiveBar").style.width = "0%";
         $("negativeBar").style.width = "0%";
         $("reviewMessage").textContent = "";
@@ -61,11 +57,6 @@
     function displayMovie(film) {
         $("movieHeader").hidden = false;
 
-        const poster = $("moviePoster");
-        poster.hidden = !film.poster;
-        if (film.poster) poster.src = film.poster;
-        poster.alt = `${film.title} poster`;
-
         $("movieTitle").textContent = film.title;
         $("movieMeta").textContent = [
             film.year,
@@ -91,86 +82,7 @@
             });
         }
 
-        const publicReviews = film.context?.publicReviews || {};
-        const ratings = publicReviews.ratings || [];
 
-        if (ratings.length || publicReviews.consensus?.score) {
-            $("ratingsSection").hidden = false;
-
-            if (publicReviews.consensus?.score) {
-                $("consensus").appendChild(element(
-                    "h3",
-                    `Critic consensus score: ${publicReviews.consensus.score}/10`
-                ));
-            }
-
-            ratings.forEach(rating => {
-                const card = element("div", "", "rating-card");
-                card.appendChild(element("h3",
-                    `${rating.provider}: ${rating.display}`));
-                card.appendChild(element("p",
-                    rating.kind === "critic"
-                        ? "External critic rating"
-                        : "External audience rating"));
-
-                if (rating.reviewUrl) {
-                    const link = element("a", "Read original review");
-                    link.href = rating.reviewUrl;
-                    link.target = "_blank";
-                    link.rel = "noopener noreferrer";
-                    card.appendChild(link);
-                }
-
-                if (!rating.included) {
-                    card.appendChild(element(
-                        "p", "Not included in the consensus average."
-                    ));
-                }
-
-                $("ratingsList").appendChild(card);
-            });
-        }
-
-        const editorial = film.context?.editorial;
-        if (editorial) {
-            $("editorialSection").hidden = false;
-            const content = $("editorialContent");
-
-            content.appendChild(element("h3", editorial.headline));
-            content.appendChild(element("p", editorial.verdict));
-
-            if (editorial.score) {
-                content.appendChild(element(
-                    "p", `Research-based score: ${editorial.score}/10`
-                ));
-            }
-
-            (editorial.paragraphs || []).forEach(p =>
-                content.appendChild(element("p", p))
-            );
-
-            content.appendChild(element(
-                "p", `Strength: ${editorial.strength || "Not available"}`
-            ));
-            content.appendChild(element(
-                "p", `Reservation: ${editorial.reservation || "Not available"}`
-            ));
-        }
-
-        const media = film.mediaLinks || [];
-        if (media.length) {
-            $("mediaSection").hidden = false;
-
-            media.forEach(item => {
-                const link = element(
-                    "a", `${item.label} (${item.provider})`, "media-link"
-                );
-                link.href = item.url;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                $("mediaLinks").append(link, document.createElement("br"));
-            });
-        }
     }
 
     async function loadCommunityReviews(id, request) {
@@ -313,20 +225,31 @@
             }
         }
     }
-    $("watchedYes").addEventListener("click", () => {
-    if (!canSubmitReview) {
+   $("watchedYes").addEventListener("click", async () => {
+    try {
+        const response = await fetch("/api/me", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            $("watchedMessage").textContent =
+                "Please log in to submit your review.";
+
+            const link = element("a", " Login here.");
+            link.href = "login.html";
+            $("watchedMessage").appendChild(link);
+            return;
+        }
+
+        canSubmitReview = true;
+        $("watchedQuestion").hidden = true;
+        $("reviewForm").hidden = false;
+        $("reviewMessage").textContent = "";
+
+    } catch (error) {
         $("watchedMessage").textContent =
-            "Please log in to submit your review.";
-
-        const link = element("a", " Login here.");
-        link.href = "login.html";
-        $("watchedMessage").appendChild(link);
-        return;
+            "Unable to check login status. Please try again.";
     }
-
-    $("watchedQuestion").hidden = true;
-    $("reviewForm").hidden = false;
-    $("reviewMessage").textContent = "";
 });
 
 $("watchedNo").addEventListener("click", () => {
